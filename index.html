@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetVet Agenda</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">🐾 PetVet Agenda</span>
+    <nav><a href="#agendar">Agendar</a><a href="#consultas">Consultas</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Consulta para o seu pet em poucos cliques</h1>
+    <p>Escolha o serviço, o dia e o horário. A clínica confirma na hora.</p>
+    <a class="botao" href="#agendar">Agendar agora</a>
+  </section>
+
+  <main class="conteudo">
+    <form id="agendar" class="cartao">
+      <h2>Nova consulta</h2>
+      <label>Nome do tutor<input name="tutor" required placeholder="Ex.: Ana Souza"></label>
+      <label>Nome do pet<input name="pet" required placeholder="Ex.: Thor"></label>
+      <label>Serviço
+        <select name="servico">
+          <option>Consulta geral</option>
+          <option>Vacinação</option>
+          <option>Banho e tosa</option>
+          <option>Exames</option>
+        </select>
+      </label>
+      <label>Data e hora<input name="quando" type="datetime-local" required></label>
+      <button class="botao" type="submit">Confirmar</button>
+      <p id="aviso" class="aviso" hidden></p>
+    </form>
+
+    <section id="consultas" class="cartao">
+      <h2>Consultas marcadas <span id="total" class="pilula">0</span></h2>
+      <ul id="lista" class="lista"></ul>
+      <p id="vazio" class="vazio">Nenhuma consulta ainda.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">PetVet © 2026 · Projeto de demonstração</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
