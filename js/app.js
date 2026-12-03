@@ -3,8 +3,11 @@ const CHAVE = 'petvet-consultas';
 const form = document.getElementById('agendar');
 const lista = document.getElementById('lista');
 const total = document.getElementById('total');
+const totalAba = document.getElementById('total-aba');
 const vazio = document.getElementById('vazio');
 const aviso = document.getElementById('aviso');
+const painelAgendar = document.getElementById('painel-agendar');
+const painelConsultas = document.getElementById('painel-consultas');
 
 function ler() {
   try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; }
@@ -15,6 +18,16 @@ function salvar(consultas) {
 }
 
 let consultas = ler();
+
+function mostrarAba(nome) {
+  painelAgendar.hidden = nome !== 'agendar';
+  painelConsultas.hidden = nome !== 'consultas';
+  document.querySelectorAll('.aba').forEach((botao) => {
+    const ativa = botao.dataset.aba === nome;
+    botao.classList.toggle('ativa', ativa);
+    botao.setAttribute('aria-selected', ativa ? 'true' : 'false');
+  });
+}
 
 function desenhar() {
   lista.innerHTML = '';
@@ -32,8 +45,16 @@ function desenhar() {
       lista.appendChild(item);
     });
   total.textContent = consultas.length;
+  if (totalAba) totalAba.textContent = consultas.length;
   vazio.hidden = consultas.length > 0;
 }
+
+document.querySelectorAll('[data-aba]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    mostrarAba(el.dataset.aba);
+  });
+});
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -42,6 +63,7 @@ form.addEventListener('submit', (e) => {
   salvar(consultas);
   desenhar();
   form.reset();
+  mostrarAba('agendar');
   aviso.textContent = `Consulta de ${dados.pet} confirmada!`;
   aviso.hidden = false;
   setTimeout(() => (aviso.hidden = true), 3000);

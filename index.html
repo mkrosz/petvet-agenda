@@ -9,37 +9,44 @@
 <body>
   <header class="topo">
     <span class="marca">🐾 PetVet Agenda</span>
-    <nav><a href="#agendar">Agendar</a><a href="#consultas">Consultas</a></nav>
+    <nav role="tablist">
+      <button type="button" class="aba ativa" data-aba="agendar" role="tab" aria-selected="true">Agendar</button>
+      <button type="button" class="aba" data-aba="consultas" role="tab" aria-selected="false">Consultas <span id="total-aba" class="pilula">0</span></button>
+    </nav>
   </header>
 
   <section class="hero">
     <h1>Consulta para o seu pet em poucos cliques</h1>
     <p>Escolha o serviço, o dia e o horário. A clínica confirma na hora.</p>
-    <a class="botao" href="#agendar">Agendar agora</a>
+    <button type="button" class="botao" data-aba="agendar">Agendar agora</button>
   </section>
 
   <main class="conteudo">
-    <form id="agendar" class="cartao">
-      <h2>Nova consulta</h2>
-      <label>Nome do tutor<input name="tutor" required placeholder="Ex.: Ana Souza"></label>
-      <label>Nome do pet<input name="pet" required placeholder="Ex.: Thor"></label>
-      <label>Serviço
-        <select name="servico">
-          <option>Consulta geral</option>
-          <option>Vacinação</option>
-          <option>Banho e tosa</option>
-          <option>Exames</option>
-        </select>
-      </label>
-      <label>Data e hora<input name="quando" type="datetime-local" required></label>
-      <button class="botao" type="submit">Confirmar</button>
-      <p id="aviso" class="aviso" hidden></p>
-    </form>
+    <section id="painel-agendar" class="painel">
+      <form id="agendar" class="cartao">
+        <h2>Nova consulta</h2>
+        <label>Nome do tutor<input name="tutor" required placeholder="Ex.: Ana Souza"></label>
+        <label>Nome do pet<input name="pet" required placeholder="Ex.: Thor"></label>
+        <label>Serviço
+          <select name="servico">
+            <option>Consulta geral</option>
+            <option>Vacinação</option>
+            <option>Banho e tosa</option>
+            <option>Exames</option>
+          </select>
+        </label>
+        <label>Data e hora<input name="quando" type="datetime-local" required></label>
+        <button class="botao" type="submit">Confirmar</button>
+        <p id="aviso" class="aviso" hidden></p>
+      </form>
+    </section>
 
-    <section id="consultas" class="cartao">
-      <h2>Consultas marcadas <span id="total" class="pilula">0</span></h2>
-      <ul id="lista" class="lista"></ul>
-      <p id="vazio" class="vazio">Nenhuma consulta ainda.</p>
+    <section id="painel-consultas" class="painel" hidden>
+      <section id="consultas" class="cartao">
+        <h2>Consultas marcadas <span id="total" class="pilula">0</span></h2>
+        <ul id="lista" class="lista"></ul>
+        <p id="vazio" class="vazio">Nenhuma consulta ainda.</p>
+      </section>
     </section>
   </main>
 
