@@ -4,84 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PetVet Agenda</title>
-  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <header class="topo">
-    <span class="marca">🐾 PetVet Agenda</span>
-    <nav role="tablist">
-      <button type="button" class="aba ativa" data-aba="agendar" role="tab" aria-selected="true">Agendar</button>
-      <button type="button" class="aba" data-aba="consultas" role="tab" aria-selected="false">Consultas <span id="total-aba" class="pilula">0</span></button>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <h1>Consulta para o seu pet em poucos cliques</h1>
-    <p>Escolha o serviço, o dia e o horário. A clínica confirma na hora.</p>
-    <button type="button" class="botao" data-aba="agendar">Agendar agora</button>
-  </section>
-
-  <main class="conteudo">
-    <p id="aviso" class="aviso" hidden></p>
-    <section id="painel-agendar" class="painel">
-      <form id="agendar" class="cartao">
-        <h2>Nova consulta</h2>
-        <label>Nome do tutor<input name="tutor" required placeholder="Ex.: Ana Souza"></label>
-        <label>Nome do pet<input name="pet" required placeholder="Ex.: Thor"></label>
-        <label>Serviço
-          <select name="servico">
-            <option>Consulta geral</option>
-            <option>Vacinação</option>
-            <option>Banho e tosa</option>
-            <option>Exames</option>
-          </select>
-        </label>
-        <label>Data e hora<input name="quando" type="datetime-local" required></label>
-        <button class="botao" type="submit">Confirmar</button>
-      </form>
-    </section>
-
-    <section id="painel-consultas" class="painel" hidden>
-      <section id="consultas" class="cartao">
-        <h2>Consultas marcadas <span id="total" class="pilula">0</span></h2>
-        <div class="cal-cabecalho">
-          <button type="button" id="mes-anterior" aria-label="Mês anterior">&lt;</button>
-          <strong id="mes-titulo"></strong>
-          <button type="button" id="mes-proximo" aria-label="Próximo mês">&gt;</button>
-          <button type="button" id="mes-hoje">Hoje</button>
-        </div>
-        <div id="calendario" class="calendario"></div>
-        <section id="detalhe-dia">
-          <h3 id="detalhe-titulo"></h3>
-          <ul id="lista" class="lista"></ul>
-          <p id="vazio" class="vazio">Nenhuma consulta neste dia.</p>
-        </section>
-      </section>
-    </section>
-  </main>
-
-  <section id="contato" class="contato">
-    <h2>Contato</h2>
-    <div class="contato-grade">
-      <div class="cartao">
-        <h3>Telefone e WhatsApp</h3>
-        <p><a href="tel:+551130000000">(11) 3000-0000</a></p>
-        <p><a href="tel:+5511990000000">(11) 99000-0000</a></p>
-      </div>
-      <div class="cartao">
-        <h3>E-mail</h3>
-        <p><a href="mailto:contato@petvet.example">contato@petvet.example</a></p>
-      </div>
-      <div class="cartao">
-        <h3>Endereço</h3>
-        <p>Rua das Palmeiras, 123 - Centro</p>
-        <p>Seg a Sex, 8h às 18h · Sáb, 8h às 12h</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="rodape">PetVet © 2026 · Projeto de demonstração</footer>
-  <script src="js/app.js"></script>
+  <div id="root"></div>
+  <script type="module" src="./src/main.jsx"></script>
 </body>
 </html>
