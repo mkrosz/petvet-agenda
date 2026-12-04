@@ -44,8 +44,18 @@
     <section id="painel-consultas" class="painel" hidden>
       <section id="consultas" class="cartao">
         <h2>Consultas marcadas <span id="total" class="pilula">0</span></h2>
-        <ul id="lista" class="lista"></ul>
-        <p id="vazio" class="vazio">Nenhuma consulta ainda.</p>
+        <div class="cal-cabecalho">
+          <button type="button" id="mes-anterior" aria-label="Mês anterior">&lt;</button>
+          <strong id="mes-titulo"></strong>
+          <button type="button" id="mes-proximo" aria-label="Próximo mês">&gt;</button>
+          <button type="button" id="mes-hoje">Hoje</button>
+        </div>
+        <div id="calendario" class="calendario"></div>
+        <section id="detalhe-dia">
+          <h3 id="detalhe-titulo"></h3>
+          <ul id="lista" class="lista"></ul>
+          <p id="vazio" class="vazio">Nenhuma consulta neste dia.</p>
+        </section>
       </section>
     </section>
   </main>
