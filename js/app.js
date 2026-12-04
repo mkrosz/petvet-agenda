@@ -177,7 +177,7 @@ form.addEventListener('submit', (e) => {
   mesAtual = new Date(a, m - 1, 1);
   desenhar();
   form.reset();
-  mostrarAba('agendar');
+  mostrarAba('consultas');
   aviso.textContent = `Consulta de ${dados.pet} confirmada!`;
   aviso.hidden = false;
   setTimeout(() => (aviso.hidden = true), 3000);
