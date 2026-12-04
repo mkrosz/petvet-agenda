@@ -2,10 +2,11 @@
   --laranja: #89cff0;
   --azul: #2b2d31;
   --fundo: #faf9f6;
-  --texto: #2b2d31;
-  --cinza: #6b6f76;
+  --texto: #2b2d35;
+  --cinza: #6b6f74;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
 .topo { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: var(--azul); color: #faf9f6; }
 .marca { font-weight: 700; font-size: 18px; }
@@ -34,6 +35,11 @@ input, select { display: block; width: 100%; margin-top: 6px; padding: 10px 12px
 .lista button { background: none; border: 0; color: #d62a1e; cursor: pointer; font-size: 18px; }
 .vazio { color: var(--cinza); }
 .rodape { text-align: center; color: var(--cinza); padding: 24px; font-size: 13px; }
+
+.contato { max-width: 1000px; margin: 0 auto 32px; padding: 0 16px; scroll-margin-top: 16px; min-height: 60vh; }
+.contato h2 { text-align: center; }
+.contato-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.contato .cartao a { color: var(--texto); }
 
 .cal-cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
 .cal-cabecalho h3 { margin: 0; font-size: 18px; text-transform: capitalize; flex: 1; text-align: center; }

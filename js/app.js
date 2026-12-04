@@ -149,6 +149,14 @@ document.querySelectorAll('[data-aba]').forEach((el) => {
   });
 });
 
+document.querySelectorAll('a[href="#contato"]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const secao = document.getElementById('contato');
+    if (secao) secao.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 botaoAnterior.addEventListener('click', () => {
   mesAtual = new Date(mesAtual.getFullYear(), mesAtual.getMonth() - 1, 1);
   desenhar();
